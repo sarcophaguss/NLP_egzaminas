@@ -1,0 +1,36 @@
+{
+  "topic": "H01",
+  "source": "issues",
+  "source_url": "https://opendata.vilnius.lt/api/search/v1/collections/all/items/6610ae44de1940d1b14c562650a3b122",
+  "snapshot_date": "2026-12-03",
+  "source_language": "lt; original text retained, not machine-translated",
+  "counts": {
+    "rows": 1682,
+    "distinct_texts": 928,
+    "casefold_duplicate_groups": 926,
+    "recorded_answers": 334
+  },
+  "count_definitions": {
+    "distinct_texts": "Exact text values, including an empty/null value if present.",
+    "casefold_duplicate_groups": "Whitespace-normalised, casefolded text SHA256 prefix; includes empty/null group if present. Not semantic deduplication."
+  },
+  "sampling": "Ordered bounded prefix: 20000 non-placeholder city reports; 10000 permit records; first 10000 complete procurement objects from earlier partial stream. Not a random/representative sample.",
+  "screening": "Allow-listed fields, regex screening, conservative proper-name gate; ambiguous descriptions excluded, unsafe city answers suppressed. No original IDs, exact addresses, coordinates, contact/person fields. Short text and duplicates intentionally retained for student preparation. Screening is not proof that arbitrary source text is safe.",
+  "reuse_basis": {
+    "city_policy": "https://open.vilnius.lt/faq",
+    "municipal_default_policy": "https://vilnius.lt/rest/assets/d04f578a-f435-40ca-83e2-17896f908adb",
+    "license": "CC BY 4.0; municipal default attribution policy for A/B (dataset metadata has no explicit override); C licence from data.gov.lt catalogue",
+    "attribution": "Vilnius municipal open-data providers (A/B); Public Procurement Office / State Data Agency (C). Instructor field projection, selection and suppression, 2026-12-03."
+  },
+  "limitations": [
+    "Not full source totals; not full documents.",
+    "City answers missing or suppressed must remain unknown; historical answers are not current commitments.",
+    "Permit status/type/building fields were empty in inspected prefix and are not supplied as usable labels.",
+    "Procurement titles may be short/generic; duplicates/amendments and label conflicts require analysis.",
+    "EN instructions use the same original Lithuanian data; use multilingual methods or document the supported query language. No translation API is compulsory."
+  ],
+  "files": {
+    "records.jsonl": "e8b27a68c355ab4d212eea8a7a969adff827dd9fa70432e4aca5cd1d4380b0a3",
+    "records.csv": "62bd1411925b35fbfa22fd7c5445fce3f422bd37f216b2a88897b65830872e01"
+  }
+}

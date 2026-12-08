@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Large model weights & local HF caches (never commit weights)
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+models/
+.hf_cache/
+
+# Local generated artifacts (regenerated via scripts, or keep small eval JSONs)
+artifacts/embeddings_cache.npy
+artifacts/*.joblib
+
+# Secrets / credentials / OS files / archives
+.env
+*.env
+.DS_Store
+Thumbs.db
+*.zip

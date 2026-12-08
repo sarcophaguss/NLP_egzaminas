@@ -1,0 +1,28 @@
+{
+  "topic": "H01",
+  "supported_language": "lt",
+  "data": {
+    "raw_path": "records.jsonl",
+    "prepared_path": "artifacts/prepared_records.jsonl",
+    "stats_path": "artifacts/data_prep_stats.json",
+    "min_alpha_chars": 3
+  },
+  "retrieval": {
+    "mode": "hybrid",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "top_k": 5,
+    "semantic_weight": 0.65,
+    "min_similarity": 0.35,
+    "only_with_answers": false
+  },
+  "classifier": {
+    "min_class_count": 15,
+    "min_confidence": 0.35,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8000
+  }
+}
