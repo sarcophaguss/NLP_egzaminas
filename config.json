@@ -9,10 +9,10 @@
   },
   "retrieval": {
     "mode": "hybrid",
-    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_model": "BAAI/bge-m3",
     "top_k": 5,
     "semantic_weight": 0.65,
-    "min_similarity": 0.35,
+    "min_similarity": 0.42,
     "only_with_answers": false
   },
   "classifier": {

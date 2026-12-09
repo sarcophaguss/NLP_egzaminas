@@ -21,6 +21,7 @@ models/
 
 # Local generated artifacts (regenerated via scripts, or keep small eval JSONs)
 artifacts/embeddings_cache.npy
+artifacts/embeddings_meta.json
 artifacts/*.joblib
 
 # Secrets / credentials / OS files / archives

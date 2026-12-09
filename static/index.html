@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H01 · Panašių miesto problemų ir atsakymų paieška</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .status-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .search-grid { grid-template-columns: 1fr; }
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      resize: vertical;
+      color: var(--text);
+    }
+    textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .param-group {
+      margin-bottom: 12px;
+    }
+    .param-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .param-val {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    select, input[type="range"] {
+      width: 100%;
+    }
+    select {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 0.88rem;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .clf-card {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .clf-card.abstain {
+      border-left-color: var(--warning);
+      background: var(--warning-soft);
+    }
+    .clf-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .clf-main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .clf-candidates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .cand-badge {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+    }
+
+    .ab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .ab-grid { grid-template-columns: 1fr; }
+    }
+
+    .result-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .result-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .rank-score {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rank-badge {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .score-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta-tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .result-desc {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .answer-box {
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+    .answer-box.has-answer {
+      background: var(--success-soft);
+      border: 1px solid #a7f3d0;
+      color: #064e3b;
+    }
+    .answer-box.no-answer {
+      background: var(--surface-alt);
+      border: 1px dashed #cbd5e1;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .notice-box {
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .notice-rejected {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+    }
+    .notice-empty {
+      background: var(--warning-soft);
+      border: 1px solid #fde68a;
+      color: var(--warning);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .pass-true {
+      color: var(--success);
+      font-weight: 700;
+    }
+    .pass-false {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.4rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>H01 · Panašių miesto problemų ir atsakymų paieška</h1>
+        <p>Vilniaus miesto atvirųjų duomenų pranešimų paieška, atsakymų pateikimas be kūrimo ir kategorijos rekomendavimas</p>
+      </div>
+      <div class="status-pills" id="healthPills">
+        <span class="pill">Kalba: LT</span>
+        <span class="pill" id="pillStatus">Kraunama...</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="searchTab">Paieška ir A/B palyginimas</button>
+      <button class="tab-btn" data-tab="examplesTab">20 testinių pavyzdžių</button>
+      <button class="tab-btn" data-tab="analyticsTab">Analitika ir metrikos</button>
+    </div>
+
+    <!-- TAB 1: SEARCH & A/B -->
+    <section id="searchTab" class="tab-panel active">
+      <div class="search-grid">
+        <div class="card">
+          <label for="queryInput" style="font-weight:700; display:block; margin-bottom:6px;">
+            Naujo pranešimo tekstas (lietuvių kalba)
+          </label>
+          <textarea id="queryInput" placeholder="Pvz.: Medžių šakos trukdo praeiti pėstiesiems šaligatviu..."></textarea>
+
+          <div class="action-row">
+            <label class="checkbox-row" style="margin-top:0;">
+              <input type="checkbox" id="compareAbCheck" />
+              <span><strong>A/B palyginimas</strong> (Bazinis TF-IDF vs Patobulintas Hibridinis)</span>
+            </label>
+            <button class="btn" id="searchBtn">Ieškoti panašių</button>
+          </div>
+
+          <div class="quick-chips" id="quickChips">
+            <span class="chip" data-q="Labai gili duobė kelyje, automobiliai daužo dugną">Standartinė: duobė kelyje</span>
+            <span class="chip" data-q="Ant pastato sienos pripaišyta nelegalių piešinių">Perfrazuota: grafičiai</span>
+            <span class="chip" data-q="Tamsiu paros metu gatvėje nedega žibintai">Perfrazuota: žibintai</span>
+            <span class="chip" data-q="prasau izvezti siuksles prie konteineriu">Triukšminga: be diakritikų</span>
+            <span class="chip" data-q="Ilgą laiką stovi nenaudojamas apleistas automobilis">Be atsakymo: automobilis</span>
+            <span class="chip" data-q="Kaip pasigaminti picos tešlą namuose?">Nepalaikoma: picos tešla</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:0.95rem;">Parametrai (be kodo keitimo)</strong>
+            <button class="btn-secondary" id="resetParamsBtn" type="button">Atstatyti</button>
+          </div>
+
+          <div class="param-group">
+            <div class="param-label"><span>Paieškos režimas</span></div>
+            <select id="modeSelect">
+              <option value="hybrid">Hibridinis (BGE-M3 + TF-IDF)</option>
+              <option value="baseline">Bazinis (žodžių TF-IDF)</option>
+              <option value="semantic">Tik semantinis (BGE-M3)</option>
+            </select>
+          </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>Grąžinamų rezultatų sk. (top_k)</span>
+              <span class="param-val" id="topKVal">5</span>
+            </div>
+            <input type="range" id="topKInput" min="1" max="10" step="1" value="5" />
+          </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>Semantinis svoris (semantic_weight)</span>
+              <span class="param-val" id="semWeightVal">0.65</span>
+            </div>
+            <input type="range" id="semWeightInput" min="0" max="1" step="0.05" value="0.65" />
+          </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>Atmetimo slenkstis (min_similarity)</span>
+              <span class="param-val" id="minSimVal">0.42</span>
+            </div>
+            <input type="range" id="minSimInput" min="0" max="0.85" step="0.01" value="0.42" />
+          </div>
+
+          <div class="param-group">
+            <div class="param-label">
+              <span>Klasifikatoriaus slenkstis (min_confidence)</span>
+              <span class="param-val" id="minConfVal">0.35</span>
+            </div>
+            <input type="range" id="minConfInput" min="0.1" max="0.9" step="0.05" value="0.35" />
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="onlyAnswersCheck" />
+            <span>Rodyti tik pranešimus su atsakymu</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="resultsContainer"></div>
+    </section>
+
+    <!-- TAB 2: 20 TEST CASES -->
+    <section id="examplesTab" class="tab-panel">
+      <div class="card">
+        <h2 style="margin-top:0; font-size:1.1rem;">20 užfiksuotų demonstracinių testų (results.csv)</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-top:4px;">
+          Paspauskite <strong>Paleisti A/B</strong> prie bet kurio testo, kad iš karto pamatytumėte gyvą bazinio ir patobulinto modelių palyginimą bei kategorijos rekomendaciją.
+        </p>
+        <div style="overflow-x:auto;">
+          <table id="examplesTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Grupė</th>
+                <th>Užklausa</th>
+                <th>Bazinis</th>
+                <th>Patobulintas</th>
+                <th>Veiksmas</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANALYTICS -->
+    <section id="analyticsTab" class="tab-panel">
+      <div id="analyticsContent">Kraunama analitika...</div>
+    </section>
+  </main>
+
+  <script>
+    let defaultConfig = null;
+
+    const queryInput = document.getElementById("queryInput");
+    const compareAbCheck = document.getElementById("compareAbCheck");
+    const modeSelect = document.getElementById("modeSelect");
+    const topKInput = document.getElementById("topKInput");
+    const semWeightInput = document.getElementById("semWeightInput");
+    const minSimInput = document.getElementById("minSimInput");
+    const minConfInput = document.getElementById("minConfInput");
+    const onlyAnswersCheck = document.getElementById("onlyAnswersCheck");
+    const searchBtn = document.getElementById("searchBtn");
+    const resultsContainer = document.getElementById("resultsContainer");
+
+    function syncRangeLabels() {
+      document.getElementById("topKVal").textContent = topKInput.value;
+      document.getElementById("semWeightVal").textContent = Number(semWeightInput.value).toFixed(2);
+      document.getElementById("minSimVal").textContent = Number(minSimInput.value).toFixed(2);
+      document.getElementById("minConfVal").textContent = Number(minConfInput.value).toFixed(2);
+    }
+
+    [topKInput, semWeightInput, minSimInput, minConfInput].forEach((el) => {
+      el.addEventListener("input", syncRangeLabels);
+    });
+
+    function applyConfigToUI(cfg) {
+      if (!cfg) return;
+      const r = cfg.retrieval || {};
+      const c = cfg.classifier || {};
+      modeSelect.value = r.mode || "hybrid";
+      topKInput.value = r.top_k ?? 5;
+      semWeightInput.value = r.semantic_weight ?? 0.65;
+      minSimInput.value = r.min_similarity ?? 0.42;
+      onlyAnswersCheck.checked = Boolean(r.only_with_answers);
+      minConfInput.value = c.min_confidence ?? 0.35;
+      syncRangeLabels();
+    }
+
+    document.getElementById("resetParamsBtn").addEventListener("click", () => {
+      applyConfigToUI(defaultConfig);
+    });
+
+    // Tabs switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Quick chips
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        queryInput.value = chip.dataset.q;
+        runSearch();
+      });
+    });
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
+    }
+
+    function renderClassification(clf) {
+      if (!clf) return "";
+      const isAbstain = clf.status !== "ok";
+      const candidatesHtml = (clf.top_candidates || [])
+        .map((c) => `<span class="cand-badge">${escapeHtml(c.category)}: <strong>${(c.confidence * 100).toFixed(1)}%</strong></span>`)
+        .join("");
+
+      return `
+        <div class="clf-card ${isAbstain ? "abstain" : ""}">
+          <div class="clf-title">Papildomas AI/ML modulis · Rekomenduojama kategorija (tik iš teksto)</div>
+          <div class="clf-main">
+            <span>${escapeHtml(clf.display_category)}</span>
+            <span class="score-badge">Pasitikėjimas: ${(clf.confidence * 100).toFixed(1)}% (slenkstis: ${(clf.threshold * 100).toFixed(0)}%)</span>
+          </div>
+          ${candidatesHtml ? `<div class="clf-candidates">${candidatesHtml}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function renderRetrievalBlock(ret, title) {
+      if (!ret) return "";
+      const header = `<h3 style="margin:0 0 10px; font-size:1rem;">${escapeHtml(title)}</h3>`;
+      if (!ret.results || ret.results.length === 0) {
+        const cls = ret.status === "rejected" ? "notice-rejected" : "notice-empty";
+        return `
+          <div class="card">
+            ${header}
+            <div class="notice-box ${cls}">
+              ${escapeHtml(ret.message || "Rezultatų nerasta.")}
+              <div style="font-size:0.8rem; margin-top:4px; opacity:0.85;">Būsena: ${escapeHtml(ret.reason || ret.status)} | Maks. balas: ${Number(ret.max_similarity || 0).toFixed(3)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const itemsHtml = ret.results
+        .map((item) => {
+          const scoreBreakdown = ret.mode === "hybrid"
+            ? `<span class="meta-tag">Sem: ${item.semantic_score.toFixed(3)} · Lex: ${item.lexical_score.toFixed(3)}</span>`
+            : "";
+          const dupTag = item.group_size > 1
+            ? `<span class="meta-tag">Sujungta dublikatų: ${item.group_size}</span>`
+            : "";
+          const answerHtml = item.has_answer
+            ? `<div class="answer-box has-answer"><strong>Šaltinio atsakymas:</strong> ${escapeHtml(item.report_answer)}</div>`
+            : `<div class="answer-box no-answer">Šaltinio atsakymas: „atsakymo nėra“</div>`;
+
+          return `
+            <div class="result-item">
+              <div class="result-head">
+                <div class="rank-score">
+                  <span class="rank-badge">#${item.rank}</span>
+                  <span class="score-badge">Balas: ${item.score.toFixed(4)}</span>
+                  ${scoreBreakdown}
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <span class="meta-tag">${escapeHtml(item.report_type || "—")}</span>
+                  <span class="meta-tag">${escapeHtml(item.division_name || "—")}</span>
+                  ${dupTag}
+                </div>
+              </div>
+              <p class="result-desc">${escapeHtml(item.report_description)}</p>
+              ${answerHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      return `<div class="card">${header}${itemsHtml}</div>`;
+    }
+
+    async function runSearch() {
+      const query = queryInput.value.trim();
+      searchBtn.disabled = true;
+      searchBtn.textContent = "Ieškoma...";
+      try {
+        const resp = await fetch("/api/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            query,
+            mode: modeSelect.value,
+            top_k: Number(topKInput.value),
+            semantic_weight: Number(semWeightInput.value),
+            min_similarity: Number(minSimInput.value),
+            only_with_answers: onlyAnswersCheck.checked,
+            min_confidence: Number(minConfInput.value),
+            compare_ab: compareAbCheck.checked,
+          }),
+        });
+        const data = await resp.json();
+        let html = renderClassification(data.classification);
+        if (data.compare_ab) {
+          html += `
+            <div class="ab-grid">
+              ${renderRetrievalBlock(data.baseline, "A · Bazinis modelis (žodžių TF-IDF)")}
+              ${renderRetrievalBlock(data.improved, "B · Patobulintas modelis (Hibridinis BGE-M3 + TF-IDF)")}
+            </div>
+          `;
+        } else {
+          const modeLabel = {
+            hybrid: "Patobulintas hibridinis modelis (BGE-M3 + TF-IDF)",
+            baseline: "Bazinis modelis (žodžių TF-IDF)",
+            semantic: "Semantinis modelis (BGE-M3)",
+          }[data.retrieval.mode] || data.retrieval.mode;
+          html += renderRetrievalBlock(data.retrieval, modeLabel);
+        }
+        resultsContainer.innerHTML = html;
+      } catch (err) {
+        resultsContainer.innerHTML = `<div class="notice-box notice-rejected">Klaida jungiantis prie serverio: ${escapeHtml(String(err))}</div>`;
+      } finally {
+        searchBtn.disabled = false;
+        searchBtn.textContent = "Ieškoti panašių";
+      }
+    }
+
+    searchBtn.addEventListener("click", runSearch);
+    queryInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        runSearch();
+      }
+    });
+
+    async function loadInitialData() {
+      try {
+        const [healthRes, cfgRes, exRes, anRes] = await Promise.all([
+          fetch("/api/health").then((r) => r.json()),
+          fetch("/api/config").then((r) => r.json()),
+          fetch("/api/examples").then((r) => r.json()),
+          fetch("/api/analytics").then((r) => r.json()),
+        ]);
+
+        document.getElementById("pillStatus").textContent =
+          `Įrašų: ${healthRes.records_count} · Įrenginys: ${String(healthRes.device).toUpperCase()}`;
+
+        defaultConfig = cfgRes;
+        applyConfigToUI(cfgRes);
+        renderExamplesTable(exRes.examples || []);
+        renderAnalytics(anRes);
+      } catch (err) {
+        document.getElementById("pillStatus").textContent = "Serverio klaida";
+      }
+    }
+
+    function renderExamplesTable(examples) {
+      const tbody = document.querySelector("#examplesTable tbody");
+      tbody.innerHTML = examples
+        .map((row) => {
+          const bPass = row.baseline_pass === "TRUE";
+          const iPass = row.improved_pass === "TRUE";
+          return `
+            <tr>
+              <td><strong>${escapeHtml(row.test_id)}</strong></td>
+              <td><span class="meta-tag">${escapeHtml(row.test_group)}</span></td>
+              <td>
+                <div><strong>${escapeHtml(row.input)}</strong></div>
+                <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">${escapeHtml(row.explanation)}</div>
+              </td>
+              <td class="${bPass ? "pass-true" : "pass-false"}">${bPass ? "TAIP" : "NE"}</td>
+              <td class="${iPass ? "pass-true" : "pass-false"}">${iPass ? "TAIP" : "NE"}</td>
+              <td><button class="btn-secondary run-example-btn" data-q="${escapeHtml(row.input)}">Paleisti A/B</button></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".run-example-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          queryInput.value = btn.dataset.q;
+          compareAbCheck.checked = true;
+          document.querySelector('[data-tab="searchTab"]').click();
+          runSearch();
+        });
+      });
+    }
+
+    function renderAnalytics(data) {
+      const prep = data.data_prep || {};
+      const ret = data.retrieval_eval || {};
+      const clf = data.classifier_eval || {};
+      const base = ret.baseline || {};
+      const imp = ret.improved || {};
+      const ens = (clf.models || {}).hybrid_ensemble || {};
+      const tf = (clf.models || {}).tfidf_logreg || {};
+      const perClass = clf.per_class_report || {};
+
+      const perClassRows = Object.entries(perClass)
+        .map(([cls, m]) => `
+          <tr>
+            <td>${escapeHtml(cls)}</td>
+            <td>${m.support}</td>
+            <td>${(m.precision * 100).toFixed(1)}%</td>
+            <td>${(m.recall * 100).toFixed(1)}%</td>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="min-width:44px; font-weight:700;">${(m.f1 * 100).toFixed(1)}%</span>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.round(m.f1 * 100)}%"></div></div>
+              </div>
+            </td>
+          </tr>
+        `)
+        .join("");
+
+      const perGroup = ret.per_group_in_domain || {};
+      const groupRows = Object.entries(perGroup)
+        .map(([g, m]) => `
+          <tr>
+            <td><strong>${escapeHtml(g)}</strong></td>
+            <td>${m.baseline_p5.toFixed(2)}</td>
+            <td><strong>${m.improved_p5.toFixed(2)}</strong></td>
+            <td>${m.baseline_mrr5.toFixed(2)}</td>
+            <td><strong>${m.improved_mrr5.toFixed(2)}</strong></td>
+          </tr>
+        `)
+        .join("");
+
+      document.getElementById("analyticsContent").innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Paruošti unikalūs įrašai</div>
+            <div class="kpi-value">${prep.prepared_count ?? "—"}</div>
+            <div class="kpi-sub">Iš ${prep.raw_count ?? "—"} pradinių (${prep.prepared_with_answer_count ?? "—"} su atsakymu)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Paieškos Precision@5</div>
+            <div class="kpi-value">${imp.mean_precision_at_5?.toFixed(4) ?? "—"}</div>
+            <div class="kpi-sub">Bazinis: ${base.mean_precision_at_5?.toFixed(4) ?? "—"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Paieškos MRR@5</div>
+            <div class="kpi-value">${imp.mrr_at_5?.toFixed(4) ?? "—"}</div>
+            <div class="kpi-sub">Bazinis: ${base.mrr_at_5?.toFixed(4) ?? "—"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Nepalaikomų atmetimas</div>
+            <div class="kpi-value">${imp.unsupported_rejected_count ?? "—"}/5</div>
+            <div class="kpi-sub">Bazinis: ${base.unsupported_rejected_count ?? "—"}/5</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Klasifikatoriaus Macro-F1</div>
+            <div class="kpi-value">${ens.macro_f1?.toFixed(4) ?? "—"}</div>
+            <div class="kpi-sub">Accuracy: ${ens.accuracy?.toFixed(4) ?? "—"} · SelAcc@0.35: ${ens.selective_accuracy?.toFixed(4) ?? "—"}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0; font-size:1rem;">Paieškos palyginimas pagal testų grupes (15 in-domain)</h3>
+          <table>
+            <thead>
+              <tr><th>Grupė</th><th>Bazinis P@5</th><th>Patobulintas P@5</th><th>Bazinis MRR@5</th><th>Patobulintas MRR@5</th></tr>
+            </thead>
+            <tbody>${groupRows}</tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0; font-size:1rem;">Kategorijų klasifikatoriaus rezultatai (163 testiniai įrašai, 11 klasių)</h3>
+          <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
+            TF-IDF Accuracy: <strong>${tf.accuracy?.toFixed(4) ?? "—"}</strong> (Macro-F1: ${tf.macro_f1?.toFixed(4) ?? "—"}) ·
+            Hibridinis ansamblis Accuracy: <strong>${ens.accuracy?.toFixed(4) ?? "—"}</strong> (Macro-F1: ${ens.macro_f1?.toFixed(4) ?? "—"}) ·
+            Atsisakymas ant retų klasių (&lt;15 įrašų): <strong>${clf.rare_classes_abstained_count ?? "—"}/${clf.rare_count ?? "—"}</strong>
+          </p>
+          <table>
+            <thead>
+              <tr><th>Kategorija (report_type)</th><th>Testo įrašų</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+            </thead>
+            <tbody>${perClassRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    loadInitialData();
+  </script>
+</body>
+</html>

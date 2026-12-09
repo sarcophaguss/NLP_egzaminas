@@ -1,0 +1,415 @@
+{
+  "in_domain_count": 15,
+  "unsupported_count": 5,
+  "baseline": {
+    "mean_precision_at_5": 0.5067,
+    "mrr_at_5": 0.6156,
+    "in_domain_pass_count": 12,
+    "unsupported_rejected_count": 3,
+    "total_pass_count": 15
+  },
+  "improved": {
+    "mean_precision_at_5": 0.68,
+    "mrr_at_5": 0.8667,
+    "in_domain_pass_count": 13,
+    "unsupported_rejected_count": 5,
+    "total_pass_count": 18
+  },
+  "per_group_in_domain": {
+    "standard": {
+      "baseline_p5": 0.84,
+      "improved_p5": 0.92,
+      "baseline_mrr5": 1.0,
+      "improved_mrr5": 1.0
+    },
+    "paraphrase": {
+      "baseline_p5": 0.12,
+      "improved_p5": 0.44,
+      "baseline_mrr5": 0.18,
+      "improved_mrr5": 0.8
+    },
+    "noisy_or_ambiguous": {
+      "baseline_p5": 0.56,
+      "improved_p5": 0.68,
+      "baseline_mrr5": 0.6667,
+      "improved_mrr5": 0.8
+    }
+  },
+  "per_query": [
+    {
+      "test_id": "T01",
+      "test_group": "standard",
+      "input": "Labai gili duobė kelyje, automobiliai daužo dugną",
+      "baseline": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T02",
+      "test_group": "standard",
+      "input": "Neveikia gatvės apšvietimas prie laiptų",
+      "baseline": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T03",
+      "test_group": "standard",
+      "input": "Ilgą laiką stovi nenaudojamas apleistas automobilis",
+      "baseline": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T04",
+      "test_group": "standard",
+      "input": "Pavojingai pasviręs medis gali nuvirsti",
+      "baseline": {
+        "precision_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 4,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 4,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T05",
+      "test_group": "standard",
+      "input": "Neveikia pėsčiųjų perėjos šviesoforo mygtukas",
+      "baseline": {
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 2,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 4,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T06",
+      "test_group": "paraphrase",
+      "input": "Atvira nuotekų anga važiuojamojoje dalyje",
+      "baseline": {
+        "precision_at_5": 0.2,
+        "reciprocal_rank": 0.2,
+        "relevant_in_top5": 1,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "relevant_in_top5": 0,
+        "returned_count": 5,
+        "passed": false
+      }
+    },
+    {
+      "test_id": "T07",
+      "test_group": "paraphrase",
+      "input": "Automobiliai blokuoja pėsčiųjų taką, negalima pravažiuoti su vežimėliu",
+      "baseline": {
+        "precision_at_5": 0.2,
+        "reciprocal_rank": 0.5,
+        "relevant_in_top5": 1,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 2,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T08",
+      "test_group": "paraphrase",
+      "input": "Medžių šakos trukdo praeiti pėstiesiems šaligatviu",
+      "baseline": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "relevant_in_top5": 0,
+        "returned_count": 5,
+        "passed": false
+      },
+      "improved": {
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 2,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T09",
+      "test_group": "paraphrase",
+      "input": "Ant pastato sienos pripaišyta nelegalių piešinių",
+      "baseline": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "relevant_in_top5": 0,
+        "returned_count": 5,
+        "passed": false
+      },
+      "improved": {
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 2,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T10",
+      "test_group": "paraphrase",
+      "input": "Tamsiu paros metu gatvėje nedega žibintai",
+      "baseline": {
+        "precision_at_5": 0.2,
+        "reciprocal_rank": 0.2,
+        "relevant_in_top5": 1,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T11",
+      "test_group": "noisy_or_ambiguous",
+      "input": "nesviecia gatveje lempa",
+      "baseline": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T12",
+      "test_group": "noisy_or_ambiguous",
+      "input": "atviras sulinys uzdengtas sakomis",
+      "baseline": {
+        "precision_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 4,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T13",
+      "test_group": "noisy_or_ambiguous",
+      "input": "prasau izvezti siuksles prie konteineriu",
+      "baseline": {
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 0.3333,
+        "relevant_in_top5": 2,
+        "returned_count": 5,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 5,
+        "returned_count": 5,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T14",
+      "test_group": "noisy_or_ambiguous",
+      "input": "DGA",
+      "baseline": {
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 3,
+        "returned_count": 3,
+        "passed": true
+      },
+      "improved": {
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "relevant_in_top5": 2,
+        "returned_count": 2,
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T15",
+      "test_group": "noisy_or_ambiguous",
+      "input": "Kada pagaliau sutvarkysite?",
+      "baseline": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "relevant_in_top5": 0,
+        "returned_count": 5,
+        "passed": false
+      },
+      "improved": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "relevant_in_top5": 0,
+        "returned_count": 5,
+        "passed": false
+      }
+    },
+    {
+      "test_id": "T16",
+      "test_group": "unsupported",
+      "input": "!!!!!",
+      "baseline": {
+        "rejected": true,
+        "returned_count": 0,
+        "max_similarity": 0.0,
+        "passed": true
+      },
+      "improved": {
+        "rejected": true,
+        "returned_count": 0,
+        "max_similarity": 0.0,
+        "reason": "noise_or_empty:too_few_alpha_chars",
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T17",
+      "test_group": "unsupported",
+      "input": "Kaip pasigaminti picos tešlą namuose?",
+      "baseline": {
+        "rejected": false,
+        "returned_count": 5,
+        "max_similarity": 0.259,
+        "passed": false
+      },
+      "improved": {
+        "rejected": true,
+        "returned_count": 0,
+        "max_similarity": 0.3279,
+        "reason": "below_min_similarity",
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T18",
+      "test_group": "unsupported",
+      "input": "Kokia šiandien bus oro temperatūra Vilniuje ir Kaune?",
+      "baseline": {
+        "rejected": false,
+        "returned_count": 5,
+        "max_similarity": 0.1232,
+        "passed": false
+      },
+      "improved": {
+        "rejected": true,
+        "returned_count": 0,
+        "max_similarity": 0.3942,
+        "reason": "below_min_similarity",
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T19",
+      "test_group": "unsupported",
+      "input": "How do I reset my Windows 11 password?",
+      "baseline": {
+        "rejected": true,
+        "returned_count": 0,
+        "max_similarity": 0.0,
+        "passed": true
+      },
+      "improved": {
+        "rejected": true,
+        "returned_count": 0,
+        "max_similarity": 0.0,
+        "reason": "unsupported_language",
+        "passed": true
+      }
+    },
+    {
+      "test_id": "T20",
+      "test_group": "unsupported",
+      "input": "asdfghjkl qwerty 12345",
+      "baseline": {
+        "rejected": true,
+        "returned_count": 0,
+        "max_similarity": 0.0,
+        "passed": true
+      },
+      "improved": {
+        "rejected": true,
+        "returned_count": 0,
+        "max_similarity": 0.2997,
+        "reason": "below_min_similarity",
+        "passed": true
+      }
+    }
+  ]
+}

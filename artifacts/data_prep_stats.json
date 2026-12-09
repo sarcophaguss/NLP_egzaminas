@@ -1,0 +1,105 @@
+{
+  "raw_count": 1682,
+  "valid_raw_count": 1681,
+  "filtered_count": 1,
+  "filter_reason_counts": {
+    "too_few_alpha_chars": 1
+  },
+  "filtered_records": [
+    {
+      "id": "ISSUES-16719",
+      "report_description": "!!!!!",
+      "report_answer": null,
+      "report_type": "Aplinkos tvarkymas",
+      "reason": "too_few_alpha_chars"
+    }
+  ],
+  "prepared_count": 925,
+  "duplicates_consolidated_count": 756,
+  "multi_record_groups_count": 342,
+  "raw_with_answer_count": 334,
+  "prepared_with_answer_count": 215,
+  "mixed_answer_groups_count": 10,
+  "multi_answer_groups_count": 5,
+  "multi_type_groups_count": 8,
+  "raw_distinct_report_types": 28,
+  "prepared_distinct_report_types": 27,
+  "min_class_count_threshold": 15,
+  "classes_meeting_min_count": 11,
+  "classes_below_min_count": 16,
+  "prepared_report_type_counts": {
+    "Aplinkos tvarkymas": 199,
+    "Duobės, įgriuvos, šuliniai": 163,
+    "Neeksploatuojami automobiliai": 130,
+    "Eismo organizavimas": 54,
+    "Apšvietimo gedimai": 49,
+    "Komunalinių atliekų tvarkymas, konteineriai": 46,
+    "Gatvių remontas": 41,
+    "Šaligatvių remontas": 39,
+    "Tvarkymo ir švaros taisyklių pažeidimas": 36,
+    "Želdynų priežiūra (medžių ir krūmų genėjimas bei kirtimas)": 28,
+    "Ženklai, horizontalus ženklinimas, greičio mažinimo kalneliai ir kitos eismo organizavimo priemonės": 28,
+    "Dviračių takų problemos": 14,
+    "Žvyrkeliai": 13,
+    "Vaikų žaidimo aikštelės (įrengimas, remontas, valymas)": 13,
+    "Laiptai": 10,
+    "Kiemų dangos remontas": 10,
+    "Gatvių apšvietimas": 9,
+    "Grafičiai": 8,
+    "Statinių priežiūra": 7,
+    "Šviesoforai (gedimai, sutrikimai)": 7,
+    "Energetika ir inžineriniai tinklai": 6,
+    "Pastatų administravimas": 3,
+    "Išorinės reklamos įrengimo taisyklių pažeidimai": 3,
+    "Viešasis transportas": 3,
+    "Tiltų, viadukų, tunelių ir estakadų priežiūra": 3,
+    "Triukšmo prevencijos viešosiose vietose taisyklių pažeidimas": 2,
+    "Gyvūnų laikymo Vilniaus miesto Savivaldybės teritorijoje taisyklių pažeidimai": 1
+  },
+  "before_after_examples": [
+    {
+      "kind": "noise_filtered",
+      "before": {
+        "id": "ISSUES-16719",
+        "report_description": "!!!!!",
+        "report_answer": null,
+        "report_type": "Aplinkos tvarkymas"
+      },
+      "after": null,
+      "note": "Dropped record because description has fewer than minimum alphabetic characters (too_few_alpha_chars)."
+    },
+    {
+      "kind": "duplicate_consolidation_preserve_answer",
+      "before": {
+        "duplicate_group": "225d720dacb5d345",
+        "raw_records_count": 88,
+        "records_with_answer": 3,
+        "sample_raw_record": {
+          "id": "ISSUES-00071",
+          "report_description": "KET pažeidimas.",
+          "report_answer": null
+        }
+      },
+      "after": {
+        "id": "ISSUES-00237",
+        "group_size": 88,
+        "report_description": "KET pažeidimas.",
+        "search_text_ascii": "ket pazeidimas",
+        "report_answer": "Dėkojame už pranešimą.",
+        "has_answer": true
+      },
+      "note": "Merged duplicate reports into one canonical entry while preserving recorded answer(s)."
+    },
+    {
+      "kind": "diacritic_normalization",
+      "before": {
+        "report_description": "Prašau apgenėti alyvų šakas, nes einant šaligatviu reikia pasilenkti."
+      },
+      "after": {
+        "search_text": "prašau apgenėti alyvų šakas, nes einant šaligatviu reikia pasilenkti.",
+        "search_text_ascii": "prasau apgeneti alyvu sakas nes einant saligatviu reikia pasilenkti"
+      },
+      "note": "Generated diacritic-folded search text alongside original normalized Lithuanian text."
+    }
+  ]
+}

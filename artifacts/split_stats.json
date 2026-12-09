@@ -1,0 +1,93 @@
+{
+  "strategy": "StratifiedGroupKFold",
+  "group_key": "duplicate_group",
+  "rare_class_policy": "exclude_below_min_class_count_and_abstain_via_min_confidence",
+  "min_class_count": 15,
+  "test_size_target": 0.2,
+  "n_splits": 5,
+  "random_state": 42,
+  "total_prepared_records": 925,
+  "eligible_records": 813,
+  "train_count": 650,
+  "test_count": 163,
+  "rare_count": 112,
+  "actual_test_ratio": 0.2005,
+  "kept_classes_count": 11,
+  "rare_classes_count": 16,
+  "group_overlap_count": 0,
+  "per_class_distribution": {
+    "Aplinkos tvarkymas": {
+      "total": 199,
+      "train": 159,
+      "test": 40
+    },
+    "Apšvietimo gedimai": {
+      "total": 49,
+      "train": 39,
+      "test": 10
+    },
+    "Duobės, įgriuvos, šuliniai": {
+      "total": 163,
+      "train": 130,
+      "test": 33
+    },
+    "Eismo organizavimas": {
+      "total": 54,
+      "train": 43,
+      "test": 11
+    },
+    "Gatvių remontas": {
+      "total": 41,
+      "train": 33,
+      "test": 8
+    },
+    "Komunalinių atliekų tvarkymas, konteineriai": {
+      "total": 46,
+      "train": 37,
+      "test": 9
+    },
+    "Neeksploatuojami automobiliai": {
+      "total": 130,
+      "train": 104,
+      "test": 26
+    },
+    "Tvarkymo ir švaros taisyklių pažeidimas": {
+      "total": 36,
+      "train": 29,
+      "test": 7
+    },
+    "Šaligatvių remontas": {
+      "total": 39,
+      "train": 31,
+      "test": 8
+    },
+    "Želdynų priežiūra (medžių ir krūmų genėjimas bei kirtimas)": {
+      "total": 28,
+      "train": 22,
+      "test": 6
+    },
+    "Ženklai, horizontalus ženklinimas, greičio mažinimo kalneliai ir kitos eismo organizavimo priemonės": {
+      "total": 28,
+      "train": 23,
+      "test": 5
+    }
+  },
+  "rare_class_distribution": {
+    "Dviračių takų problemos": 14,
+    "Energetika ir inžineriniai tinklai": 6,
+    "Gatvių apšvietimas": 9,
+    "Grafičiai": 8,
+    "Gyvūnų laikymo Vilniaus miesto Savivaldybės teritorijoje taisyklių pažeidimai": 1,
+    "Išorinės reklamos įrengimo taisyklių pažeidimai": 3,
+    "Kiemų dangos remontas": 10,
+    "Laiptai": 10,
+    "Pastatų administravimas": 3,
+    "Statinių priežiūra": 7,
+    "Tiltų, viadukų, tunelių ir estakadų priežiūra": 3,
+    "Triukšmo prevencijos viešosiose vietose taisyklių pažeidimas": 2,
+    "Vaikų žaidimo aikštelės (įrengimas, remontas, valymas)": 13,
+    "Viešasis transportas": 3,
+    "Šviesoforai (gedimai, sutrikimai)": 7,
+    "Žvyrkeliai": 13
+  }
+}

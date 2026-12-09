@@ -1,0 +1,360 @@
+{
+  "train_count": 650,
+  "test_count": 163,
+  "rare_count": 112,
+  "num_classes": 11,
+  "classes": [
+    "Aplinkos tvarkymas",
+    "Apšvietimo gedimai",
+    "Duobės, įgriuvos, šuliniai",
+    "Eismo organizavimas",
+    "Gatvių remontas",
+    "Komunalinių atliekų tvarkymas, konteineriai",
+    "Neeksploatuojami automobiliai",
+    "Tvarkymo ir švaros taisyklių pažeidimas",
+    "Šaligatvių remontas",
+    "Želdynų priežiūra (medžių ir krūmų genėjimas bei kirtimas)",
+    "Ženklai, horizontalus ženklinimas, greičio mažinimo kalneliai ir kitos eismo organizavimo priemonės"
+  ],
+  "min_confidence": 0.35,
+  "models": {
+    "tfidf_logreg": {
+      "accuracy": 0.6994,
+      "macro_f1": 0.6187,
+      "weighted_f1": 0.6874,
+      "coverage_at_min_conf": 0.5706,
+      "abstention_rate_test": 0.4294,
+      "selective_accuracy": 0.8172
+    },
+    "bge_m3_logreg": {
+      "accuracy": 0.6564,
+      "macro_f1": 0.586,
+      "weighted_f1": 0.6613,
+      "coverage_at_min_conf": 0.7117,
+      "abstention_rate_test": 0.2883,
+      "selective_accuracy": 0.7414
+    },
+    "hybrid_ensemble": {
+      "accuracy": 0.6994,
+      "macro_f1": 0.6196,
+      "weighted_f1": 0.6948,
+      "coverage_at_min_conf": 0.6564,
+      "abstention_rate_test": 0.3436,
+      "selective_accuracy": 0.8037
+    }
+  },
+  "confusion_matrix": [
+    [
+      22,
+      2,
+      2,
+      4,
+      1,
+      1,
+      0,
+      4,
+      2,
+      1,
+      1
+    ],
+    [
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      28,
+      0,
+      3,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      3,
+      0,
+      1,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      25,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  ],
+  "per_class_report": {
+    "Aplinkos tvarkymas": {
+      "precision": 0.6875,
+      "recall": 0.55,
+      "f1": 0.6111,
+      "support": 40
+    },
+    "Apšvietimo gedimai": {
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091,
+      "support": 10
+    },
+    "Duobės, įgriuvos, šuliniai": {
+      "precision": 0.8235,
+      "recall": 0.8485,
+      "f1": 0.8358,
+      "support": 33
+    },
+    "Eismo organizavimas": {
+      "precision": 0.6154,
+      "recall": 0.7273,
+      "f1": 0.6667,
+      "support": 11
+    },
+    "Gatvių remontas": {
+      "precision": 0.1111,
+      "recall": 0.125,
+      "f1": 0.1176,
+      "support": 8
+    },
+    "Komunalinių atliekų tvarkymas, konteineriai": {
+      "precision": 0.7,
+      "recall": 0.7778,
+      "f1": 0.7368,
+      "support": 9
+    },
+    "Neeksploatuojami automobiliai": {
+      "precision": 0.9259,
+      "recall": 0.9615,
+      "f1": 0.9434,
+      "support": 26
+    },
+    "Tvarkymo ir švaros taisyklių pažeidimas": {
+      "precision": 0.2,
+      "recall": 0.1429,
+      "f1": 0.1667,
+      "support": 7
+    },
+    "Šaligatvių remontas": {
+      "precision": 0.5,
+      "recall": 0.625,
+      "f1": 0.5556,
+      "support": 8
+    },
+    "Želdynų priežiūra (medžių ir krūmų genėjimas bei kirtimas)": {
+      "precision": 0.8,
+      "recall": 0.6667,
+      "f1": 0.7273,
+      "support": 6
+    },
+    "Ženklai, horizontalus ženklinimas, greičio mažinimo kalneliai ir kitos eismo organizavimo priemonės": {
+      "precision": 0.5,
+      "recall": 0.6,
+      "f1": 0.5455,
+      "support": 5
+    }
+  },
+  "rare_classes_abstention_rate": 0.5804,
+  "rare_classes_abstained_count": 65,
+  "misclassified_count": 49,
+  "top_misclassified_examples": [
+    {
+      "id": "ISSUES-00847",
+      "text": "Prašau išvešti šiukšles aplink konteinerius.",
+      "true_category": "Aplinkos tvarkymas",
+      "predicted_category": "Komunalinių atliekų tvarkymas, konteineriai",
+      "confidence": 0.7447,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-14922",
+      "text": "Duobės prie sankryžos",
+      "true_category": "Gatvių remontas",
+      "predicted_category": "Duobės, įgriuvos, šuliniai",
+      "confidence": 0.7302,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-18707",
+      "text": "Sveiki, šaligatviui reikalingas remontas",
+      "true_category": "Gatvių remontas",
+      "predicted_category": "Šaligatvių remontas",
+      "confidence": 0.6101,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-12789",
+      "text": "Sveiki, Po žiemos supleišėjo asfaltas bei keliose vietose yra nemazos duobes, prašome įtraukti į remonto darbų sąrašus bei pataisyti kelią. Ačiū",
+      "true_category": "Duobės, įgriuvos, šuliniai",
+      "predicted_category": "Gatvių remontas",
+      "confidence": 0.5576,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-19365",
+      "text": "Prie konteinerių paliktos dėžės.",
+      "true_category": "Tvarkymo ir švaros taisyklių pažeidimas",
+      "predicted_category": "Komunalinių atliekų tvarkymas, konteineriai",
+      "confidence": 0.5405,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-14900",
+      "text": "Duobės gatvės viduryje",
+      "true_category": "Gatvių remontas",
+      "predicted_category": "Duobės, įgriuvos, šuliniai",
+      "confidence": 0.5398,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-14224",
+      "text": "Nuo tilto reikia sušluoti smėlį",
+      "true_category": "Tvarkymo ir švaros taisyklių pažeidimas",
+      "predicted_category": "Aplinkos tvarkymas",
+      "confidence": 0.4762,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-14552",
+      "text": "Ant tako uzvirto medis",
+      "true_category": "Aplinkos tvarkymas",
+      "predicted_category": "Želdynų priežiūra (medžių ir krūmų genėjimas bei kirtimas)",
+      "confidence": 0.4725,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-05435",
+      "text": "Duobės kelio dangoj, sugadintas automobilio ratas.",
+      "true_category": "Duobės, įgriuvos, šuliniai",
+      "predicted_category": "Gatvių remontas",
+      "confidence": 0.4653,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-14578",
+      "text": "Ar taip turetu buti po kažkokių darbų palikta netvarka?",
+      "true_category": "Šaligatvių remontas",
+      "predicted_category": "Aplinkos tvarkymas",
+      "confidence": 0.4638,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-15268",
+      "text": "nuverstas ženklas",
+      "true_category": "Aplinkos tvarkymas",
+      "predicted_category": "Eismo organizavimas",
+      "confidence": 0.4478,
+      "abstained": false
+    },
+    {
+      "id": "ISSUES-07895",
+      "text": "Prašome nupjauti atitvarus, kurie trukdo net šiukšlių išnešimui.",
+      "true_category": "Ženklai, horizontalus ženklinimas, greičio mažinimo kalneliai ir kitos eismo organizavimo priemonės",
+      "predicted_category": "Aplinkos tvarkymas",
+      "confidence": 0.4334,
+      "abstained": false
+    }
+  ]
+}
